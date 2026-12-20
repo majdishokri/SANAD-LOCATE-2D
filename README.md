@@ -58,6 +58,10 @@ runner verifies its SHA-256 and evaluates a four-row scan (not a row oracle).
 No private source is packaged. No algorithm fitting or test-label tuning
 occurs. Results are generated locally, not included in an upstream PR.
 
+## Published-method comparison and proposed benchmark
+
+[Published comparator derivations](docs/PUBLISHED_COMPARATORS.md) · [Exploratory development comparison](docs/PUBLISHED_DEVELOPMENT_RESULTS.md) · [NVIDIA benchmark proposal](docs/NVIDIA_BENCHMARK_PROPOSAL.md). The new full comparison is a separate follow-up to the fresh-seed Colab; never alter the running notebook or frozen estimator.
+
 ## Scope
 
 The algorithm assumes a complete rectangular lattice and one relatively
