@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanad-locate-2d"
+version = "0.1.0"
+description = "Training-free single-element relative gain and phase drift localization on rectangular planar RF arrays"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy>=2.2,<3"]
+license = {file = "LICENSE"}
+authors = [{name = "Majdi Shokri"}]
+
+[tool.setuptools.packages.find]
+include = ["sanad_locate_2d*", "benchmark*"]

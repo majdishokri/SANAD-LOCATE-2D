@@ -1,2 +1,65 @@
-# SANAD-LOCATE-2D
-Training-free single-element RF gain and phase drift localization across rectangular planar arrays. Apache-2.0 research implementation and proposed Sionna Bench-aligned full-panel experiment.
+# SANAD LOCATE 2D
+
+Training-free, non-iterative single-element relative RF gain/phase drift
+localization across rectangular planar antenna arrays, by Majdi Shokri.
+
+**Version 0.1.0** · Apache-2.0 · Proposed research benchmark (not NVIDIA-endorsed).
+
+A 4×4 planar array has 16 global antenna candidates. LOCATE 2D groups
+redundant covariance pairs by their full two-dimensional displacement,
+projects out unknown phase per group, and pools coherence-weighted
+single-element hypothesis statistics. It uses the full covariance instead
+of treating the plane as a line, or requiring a known row. The earlier
+private 1D LOCATE V2 is unchanged and is not distributed here.
+
+## Algorithm usage
+
+Python 3.12, NumPy.
+
+    pip install -e .
+    python -m unittest discover -s tests -v
+
+    from sanad_locate_2d import locate_2d
+    result = locate_2d(reports, shape=(4, 4))
+    print(result["antenna"])   # global input-matrix index, 0..15
+
+Provide integer row/column coordinates via positions= when the covariance
+matrix is not in row-major order. Missing reports are None. Output phase
+can be NaN for unobservable hypotheses. It localizes one element in a
+known suspect panel; it is not a detector or absolute/multi-fault calibrator.
+
+## Sionna Bench-aligned test
+
+See [scientific mathematics](docs/MATHEMATICS.md) and [protocol](docs/PROTOCOL.md).
+The benchmark uses the upstream channel source, exact UMi resource grid,
+pilot measurements, paired noise/Eb/N0 and the result store. It is a new-task
+prototype, not the existing channel estimator leaderboard. Full 63-batch
+evaluation is computationally expensive and requires the upstream pinned
+environment:
+
+    git clone --recurse-submodules https://github.com/NVlabs/sionna-bench.git
+    cd sionna-bench
+    git checkout 9aa9d0c72871f97840295ebaba28c8822897bf7e
+    pip install -e .
+
+From this repository root with the same Python environment:
+
+    export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+    python -m benchmark.run_benchmark --device cuda:0 --cache-dir inputs/full --output-dir outputs/full
+
+For a separately labeled small development run use --development-batches 1.
+An optional --v2-path points to an external frozen private V2 file; the
+runner verifies its SHA-256 and evaluates a four-row scan (not a row oracle).
+No private source is packaged. No algorithm fitting or test-label tuning
+occurs. Results are generated locally, not included in an upstream PR.
+
+## Scope
+
+The algorithm assumes a complete rectangular lattice and one relatively
+drifting element; common gain and planar phase-ramp gauges remain
+unidentifiable in general. Results are conditional on sufficient coherence
+and simulated drift. No detection/FAR, multi-fault, OTA, NMSE, BER, BLER,
+or official NVIDIA benchmark claims. Maintainer approval is needed for
+a distinct RF-array diagnostic benchmark.
+
+License: [Apache-2.0](LICENSE).

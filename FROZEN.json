@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "frozen_file": "sanad_locate_2d/estimator.py",
+  "sha256": "96e98b92b036d8fc83913381d6cd9bf698eea163ead868670fdb58d1c3a44ed3",
+  "policy": "Algorithm fixed before full-panel development benchmark evaluation. No tuning using evaluation observations.",
+  "relation": "Original separate rectangular planar extension; frozen private one-dimensional V2 is not distributed."
+}
