@@ -60,7 +60,7 @@ occurs. Results are generated locally, not included in an upstream PR.
 
 ## Published-method comparison and proposed benchmark
 
-[Published comparator derivations](docs/PUBLISHED_COMPARATORS.md) · [Exploratory development comparison](docs/PUBLISHED_DEVELOPMENT_RESULTS.md) · [NVIDIA benchmark proposal](docs/NVIDIA_BENCHMARK_PROPOSAL.md). The new full comparison is a separate follow-up to the fresh-seed Colab; never alter the running notebook or frozen estimator.
+[Published comparator derivations](docs/PUBLISHED_COMPARATORS.md) · [Exploratory development comparison](docs/PUBLISHED_DEVELOPMENT_RESULTS.md) · [NVIDIA benchmark proposal](docs/NVIDIA_BENCHMARK_PROPOSAL.md). [Open the fresh 63-batch published-method comparison in Colab](https://colab.research.google.com/github/majdishokri/SANAD-LOCATE-2D/blob/main/notebooks/SANAD_LOCATE_2D_Published_Comparison_Fresh63.ipynb) **only after the original run finishes**. The new full comparison is a separate follow-up to the fresh-seed Colab; never alter the running notebook or frozen estimator.
 
 ## Scope
 
