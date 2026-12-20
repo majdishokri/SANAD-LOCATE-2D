@@ -28,6 +28,10 @@ matrix is not in row-major order. Missing reports are None. Output phase
 can be NaN for unobservable hypotheses. It localizes one element in a
 known suspect panel; it is not a detector or absolute/multi-fault calibrator.
 
+## Full fresh-seed Colab
+
+[Open the 63-batch GPU notebook in Google Colab](https://colab.research.google.com/github/majdishokri/SANAD-LOCATE-2D/blob/main/notebooks/SANAD_LOCATE_2D_Fresh_Sionna_Bench.ipynb). It uses an independent predeclared seed range, the exact reviewed dependency constraints, Drive checkpoints, 252 trajectories per cell, and auditable evidence export. This is a new-task experiment, not an official NVIDIA channel-estimation leaderboard run.
+
 ## Sionna Bench-aligned test
 
 See [scientific mathematics](docs/MATHEMATICS.md), [protocol](docs/PROTOCOL.md) and
