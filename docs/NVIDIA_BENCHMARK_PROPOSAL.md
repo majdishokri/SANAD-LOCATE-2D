@@ -1,7 +1,7 @@
 # Proposal: RF Antenna-Array Drift Localization — a new Sionna Bench task
 
 **Proposed by:** Majdi Shokri (SANAD)  
-**Status:** maintainer discussion draft; not an NVIDIA-endorsed benchmark or upstream PR  
+**Status:** maintainer discussion draft; verified 63-batch confirmatory results available; published-comparator confirmation in progress. Not an NVIDIA-endorsed benchmark or upstream PR.  
 **Code:** [SANAD LOCATE 2D](https://github.com/majdishokri/SANAD-LOCATE-2D) (Apache-2.0)  
 **Reviewed upstream:** [NVlabs/sionna-bench, revision 9aa9d0c](https://github.com/NVlabs/sionna-bench/tree/9aa9d0c72871f97840295ebaba28c8822897bf7e)
 
@@ -40,13 +40,25 @@ Proposed first comparator set: published redundant calibration objectives (Liu l
 
 LOCATE uses sparse single-element hypotheses with coherence-weighted nuisance elimination; it differs from dense estimation of calibration vectors. This is an empirical comparison, not a novelty or dominance claim without independent results. More recent ULA maximum-likelihood and reference-assisted methods require an appropriate planar/observation model before inclusion, and the benchmark should welcome them.
 
-The earlier three-batch local development study was exploratory only (12 trajectories per cell; noncanonical package versions). Its separate results are documented in [DEVELOPMENT_RESULTS.md](DEVELOPMENT_RESULTS.md). A full fresh 63-batch Colab evaluation is designed and was started by the author; a separate follow-up runs all literature baselines and frozen LOCATE on the same fresh seeds, verifies regenerated input digests against the original run, and does not reuse earlier scores if exact regeneration is unavailable. The six-method exploratory comparison on those exact cached observations is [published here](PUBLISHED_DEVELOPMENT_RESULTS.md): LOCATE tied the best combined-drift accuracy (100%), reached 100% phase-only, but OWLS led gain-only (90.9% vs LOCATE 83.3%). These results are not confirmatory. Full held-out evidence is pending. The [separate fresh 63-batch comparison notebook](../notebooks/SANAD_LOCATE_2D_Published_Comparison_Fresh63.ipynb) will run after the first Colab completes and verifies exact regenerated covariance digests by default.
+The [completed independent fresh-seed confirmatory experiment](FRESH63_RESULTS.md) used the prescribed dependency versions (Sionna 2.1.0, Torch 2.11.0+cu126, NumPy 2.4.4, SciPy 1.17.1) on a Tesla T4 simulation runtime with CPU inference. All 63 batches, 252 trajectories per cell, 6,048 distinct seeds, 16 planted indices, and 133,056 paired method-trials including healthy controls were verified. An independent audit checked archive hashes, config and seed fingerprints, regenerated labels/missing masks, trial keys, accuracy, bootstrap intervals and per-antenna/confusion counts. See [complete aggregate cells](FRESH63_CELL_COUNTS.csv) and [provenance](FRESH63_PROVENANCE.json).
+
+**Confirmed results:** Equal mean over all 11 Eb/N0 settings, 96-report terminal window.
+
+| Method | Joint drift | Gain only | Phase only | Median CPU time (96 reports) |
+|---|---:|---:|---:|---:|
+| SANAD LOCATE 2D | 98.70% | 91.05% | 93.87% | 3.925 ms |
+| Dense planar LS | 95.96% | 86.29% | 86.90% | 3.200 ms |
+| Power only | 91.13% | 91.13% | 6.28% | 0.210 ms |
+
+The predeclared primary endpoint (joint drift) yielded a 95% batch-cluster bootstrap confidence interval of 97.37–99.75% for LOCATE, and a paired improvement of +2.74 percentage points against dense LS (95% paired CI +1.15 to +4.55 pp, 1,000 resamples over 63 independent batch clusters). The phase/gain-only results and latency are secondary descriptive results. The power-only reference marginally leads gain-only accuracy and both simpler references are faster. There is no claim of uniform superiority.
+
+The earlier [three-batch study](DEVELOPMENT_RESULTS.md) and [six-method exploratory literature comparison](PUBLISHED_DEVELOPMENT_RESULTS.md) used 12 trajectories per cell and noncanonical local package versions; they are kept separate from confirmed results. In the exploratory comparison, several calibrators tied the 100% combined-drift result, LOCATE reached 100% phase-only, and OWLS led gain-only. The [separate fresh 63-batch literature comparison](../notebooks/SANAD_LOCATE_2D_Published_Comparison_Fresh63.ipynb) is in progress. It regenerates paired input covariances, verifies original digests by default, and reruns every compared method, including frozen LOCATE. No full-run literature ranking is asserted until those results have been independently audited.
 
 ## 5. Metrics and statistical plan
 
 - Primary: joint-drift conditional top-1 accuracy at 96 reports, equal average over all 11 Eb/N0 settings. Paired differences against each predeclared baseline; 95% batch-cluster bootstrap intervals (1,000 resamples over 63 batches). Avoid independent-treatment of repeated SNR/window/profile samples; report all curves, not best cells.
 - Secondary: conditional top-1 for every profile/window/Eb/N0, per-element accuracy and confusion, absolute gain/circular phase error at the true index even when mislocalized, prediction/phase coverage, convergence/iteration counts. Healthy control scores are descriptive, not FAR, unless thresholds are independently calibrated.
-- Computational performance: warmed method-only CPU latency median and p95 for producing all four windows, fixed BLAS thread count, randomized method order, same hardware, separate from GPU channel generation.
+- Computational performance: warmed method-only CPU latency median and p95; the completed confirmatory run times each window separately, while the literature follow-up times all four windows together. Fixed BLAS thread count, randomized method order, same hardware, separate from GPU channel generation. Do not compare different timing units directly.
 - Reproducibility: paired covariance hashes, exact seed schedule, original code hashes, package/device versions, config snapshots, per-trial evidence, and explicit full/partial states. Generated results remain external; accepted upstream maintainers generate leaderboard outputs under their agreed protocol.
 
 ## 6. Roadmap and review questions
@@ -64,7 +76,7 @@ Hello Sionna Bench maintainers,
 
 Following the shared MIMO-OFDM channel estimation framework, I would like to propose a distinct blind RF diagnostic task: identifying a relatively drifting antenna element across a planar array using noisy pilot-derived covariance reports, without access to the true channel or a known fault row. The work reuses the pinned 3GPP UMi source, OFDM grid, paired Monte Carlo structure, and 63×4 sample budget. It adds explicit injected drift, longitudinal report windows, transparent literature-calibration baselines and diagnostic-specific metrics.
 
-I have prepared an Apache-2.0 experimental implementation and reproducible protocol in [SANAD-LOCATE-2D](https://github.com/majdishokri/SANAD-LOCATE-2D). Full independent-seed benchmark results and comparisons against literature-derived URA adaptations are pending; the available local development results are exploratory.
+I have prepared an Apache-2.0 implementation and reproducible protocol in [SANAD-LOCATE-2D](https://github.com/majdishokri/SANAD-LOCATE-2D). The completed, independently audited 63-batch fresh-seed experiment achieved 98.70% mean conditional top-1 on joint gain/phase drift (95% bootstrap CI 97.37–99.75%), +2.74 percentage points over dense planar LS (paired 95% CI +1.15 to +4.55 pp). Gain-only and phase-only accuracy were 91.05% and 93.87%, respectively. The full literature-derived URA comparison is in progress; these results are not a new official leaderboard or an assertion of universal superiority. [Verified results](https://github.com/majdishokri/SANAD-LOCATE-2D/blob/main/docs/FRESH63_RESULTS.md).
 
 Would this be appropriate for Sionna Bench's future benchmark roadmap? I welcome guidance on the input contract, metrics, baseline eligibility, and preferred integration path before submitting any new-task PR.
 

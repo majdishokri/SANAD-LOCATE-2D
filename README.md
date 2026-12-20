@@ -28,6 +28,12 @@ matrix is not in row-major order. Missing reports are None. Output phase
 can be NaN for unobservable hypotheses. It localizes one element in a
 known suspect panel; it is not a detector or absolute/multi-fault calibrator.
 
+## Verified full fresh-seed results (63/63 batches)
+
+**98.70%** combined gain/phase drift localization, averaged across the full −10 to +15 dB grid at 96 reports (24 h nominal); 252 trajectories per cell, 95% batch-cluster bootstrap CI 97.37–99.75%. Paired improvement over dense planar LS: **+2.74 pp** (95% paired CI +1.15 to +4.55 pp). Gain-only: 91.05%; phase-only: 93.87%. LOCATE median CPU latency at 96 reports: 3.925 ms (dense LS 3.200 ms).
+
+[Full verified results](docs/FRESH63_RESULTS.md) · [All 132 aggregate cells](docs/FRESH63_CELL_COUNTS.csv) · [Reproduction provenance](docs/FRESH63_PROVENANCE.json). The independent evidence audit passed all trial and metric checks. The separate 63-batch comparison against published calibration adaptations is running; no universal superiority or official NVIDIA acceptance claim.
+
 ## Full fresh-seed Colab
 
 [Open the 63-batch GPU notebook in Google Colab](https://colab.research.google.com/github/majdishokri/SANAD-LOCATE-2D/blob/main/notebooks/SANAD_LOCATE_2D_Fresh_Sionna_Bench.ipynb). It uses an independent predeclared seed range, the exact reviewed dependency constraints, Drive checkpoints, 252 trajectories per cell, and auditable evidence export. This is a new-task experiment, not an official NVIDIA channel-estimation leaderboard run.
@@ -60,7 +66,7 @@ occurs. Results are generated locally, not included in an upstream PR.
 
 ## Published-method comparison and proposed benchmark
 
-[Published comparator derivations](docs/PUBLISHED_COMPARATORS.md) · [Exploratory development comparison](docs/PUBLISHED_DEVELOPMENT_RESULTS.md) · [NVIDIA benchmark proposal](docs/NVIDIA_BENCHMARK_PROPOSAL.md). [Open the fresh 63-batch published-method comparison in Colab](https://colab.research.google.com/github/majdishokri/SANAD-LOCATE-2D/blob/main/notebooks/SANAD_LOCATE_2D_Published_Comparison_Fresh63.ipynb) **only after the original run finishes**. The new full comparison is a separate follow-up to the fresh-seed Colab; never alter the running notebook or frozen estimator.
+[Published comparator derivations](docs/PUBLISHED_COMPARATORS.md) · [Exploratory development comparison](docs/PUBLISHED_DEVELOPMENT_RESULTS.md) · [NVIDIA benchmark proposal](docs/NVIDIA_BENCHMARK_PROPOSAL.md). [Open the fresh 63-batch published-method comparison in Colab](https://colab.research.google.com/github/majdishokri/SANAD-LOCATE-2D/blob/main/notebooks/SANAD_LOCATE_2D_Published_Comparison_Fresh63.ipynb) **The original run is complete; the follow-up is in progress.** This is a separate comparison using regenerated paired observations; it does not alter the completed run or frozen estimator.
 
 ## Scope
 
