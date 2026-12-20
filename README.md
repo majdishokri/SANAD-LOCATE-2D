@@ -30,7 +30,8 @@ known suspect panel; it is not a detector or absolute/multi-fault calibrator.
 
 ## Sionna Bench-aligned test
 
-See [scientific mathematics](docs/MATHEMATICS.md) and [protocol](docs/PROTOCOL.md).
+See [scientific mathematics](docs/MATHEMATICS.md), [protocol](docs/PROTOCOL.md) and
+[development results](docs/DEVELOPMENT_RESULTS.md) (3/63 batches, exploratory).
 The benchmark uses the upstream channel source, exact UMi resource grid,
 pilot measurements, paired noise/Eb/N0 and the result store. It is a new-task
 prototype, not the existing channel estimator leaderboard. Full 63-batch
