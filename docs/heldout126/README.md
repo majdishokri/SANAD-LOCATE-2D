@@ -17,4 +17,4 @@ Original evidence ZIP `SANAD_LOCATE_2D_IEEE_Reviewer_Fresh126_Evidence.zip` SHA-
 
 The manuscript reports the 98.16%/99.57% LOCATE conditional joint localization and 100%/100% sparse-OWLS observed performance; LOCATE median method-only CPU time is around one-eighth of sparse OWLS. The primary bootstrap favors sparse OWLS in UMi, but the post-hoc exact paired sign-flip test does not retain that result under four-family adjustment (p=0.125). Neither method is a universal winner. The frozen code and pre-run settings were not changed.
 
-[Download the compact evidence archive](reviewer126_public_evidence.zip). ZIP SHA-256: `af464be2dfe5d3a1a3cf678e8d71e40d2360033026777367be3b24261fb1230c`.
+[Download the compact evidence archive](SANAD_LOCATE_2D_Heldout126_Evidence.zip). ZIP SHA-256: `af464be2dfe5d3a1a3cf678e8d71e40d2360033026777367be3b24261fb1230c`.

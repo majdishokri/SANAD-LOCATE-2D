@@ -34,11 +34,11 @@ known suspect panel; it is not a detector or absolute/multi-fault calibrator.
 
 [Full verified results](docs/FRESH63_RESULTS.md) · [All 132 aggregate cells](docs/FRESH63_CELL_COUNTS.csv) · [Reproduction provenance](docs/FRESH63_PROVENANCE.json). The independent evidence audit passed all trial and metric checks. The separate 63-batch comparison and the subsequent held-out UMi/UMa evaluation are complete; see the evidence below. No universal superiority or official NVIDIA acceptance claim.
 
-## Held-out 126-batch reviewer evidence (21 December 2026)
+## Held-out 126-batch scientific evidence (21 December 2026)
 
 On two disjoint 63-batch cohorts, frozen LOCATE 2D achieved **98.16% UMi / 99.57% UMa** conditional joint-drift localization, versus **100% / 100%** for the sparse OWLS adaptation. Median method-only CPU latency was **8.12× / 8.08× lower** for LOCATE. The exact paired sign-flip sensitivity test did not establish the UMi accuracy gap after familywise adjustment (p=0.125); the locked bootstrap favored sparse OWLS there. Neither method is a universal winner.
 
-[Reproducible evidence and audit instructions](docs/reviewer126/README.md) · [Download compact evidence ZIP](docs/reviewer126/reviewer126_public_evidence.zip) · [Primary comparison](docs/reviewer126/primary_comparison.csv) · [Exact batch-level sensitivity](docs/reviewer126/batch_sensitivity.csv). The archive includes 72,072 primary trial records, pinned reproducibility code and aggregate metrics. All results are simulated; the estimator is unchanged.
+[Reproducible evidence and audit instructions](docs/heldout126/README.md) · [Download compact evidence ZIP](docs/heldout126/SANAD_LOCATE_2D_Heldout126_Evidence.zip) · [Primary comparison](docs/heldout126/primary_comparison.csv) · [Exact batch-level sensitivity](docs/heldout126/batch_sensitivity.csv). The archive includes 72,072 primary trial records, pinned reproducibility code and aggregate metrics. All results are simulated; the estimator is unchanged.
 
 ## Full fresh-seed Colab
 
