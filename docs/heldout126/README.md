@@ -2,6 +2,8 @@
 
 Independent 4×4 simulated RF-chain drift localization study, not an official benchmark leaderboard, endorsement, or peer-reviewed result. Frozen SHA-256: 96e98b92b036d8fc83913381d6cd9bf698eea163ead868670fdb58d1c3a44ed3.
 
+**Scientific preprint:** M. Shokri, *SANAD LOCATE 2D: Training-Free Localization of Single-Element RF Gain and Phase Drift in Uniform Rectangular Arrays*, author preprint, version 1.0, Zenodo, 21 December 2026. [DOI: 10.5281/zenodo.25471880](https://doi.org/10.5281/zenodo.25471880) (CC BY 4.0; not peer reviewed).
+
 Two disjoint 63-batch cohorts (252 trajectories per cohort), 11 SNRs, 4 windows, 4 fault/healthy profiles, 13 methods, including 6 diagnostic ablations. Total 1,153,152 method-trial records, 288,288 timing records. Repeated conditions are not independent trajectories.
 
 The archive contains:

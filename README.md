@@ -12,6 +12,12 @@ single-element hypothesis statistics. It uses the full covariance instead
 of treating the plane as a line, or requiring a known row. The earlier
 private 1D LOCATE V2 is unchanged and is not distributed here.
 
+## Scientific preprint
+
+M. Shokri, *SANAD LOCATE 2D: Training-Free Localization of Single-Element RF Gain and Phase Drift in Uniform Rectangular Arrays*, author preprint, version 1.0, Zenodo, 21 December 2026. [DOI: 10.5281/zenodo.25471880](https://doi.org/10.5281/zenodo.25471880) (CC BY 4.0; not peer reviewed).
+
+The preprint license applies to the article; the frozen implementation remains Apache-2.0. The article includes the original 63-batch study, the historical literature comparison and two disjoint held-out cohorts. [Versioned research evidence](docs/heldout126/README.md).
+
 ## Algorithm usage
 
 Python 3.12, NumPy.
@@ -36,7 +42,7 @@ known suspect panel; it is not a detector or absolute/multi-fault calibrator.
 
 ## Held-out 126-batch scientific evidence (21 December 2026)
 
-On two disjoint 63-batch cohorts, frozen LOCATE 2D achieved **98.16% UMi / 99.57% UMa** conditional joint-drift localization, versus **100% / 100%** for the sparse OWLS adaptation. Median method-only CPU latency was **8.12× / 8.08× lower** for LOCATE. The exact paired sign-flip sensitivity test did not establish the UMi accuracy gap after familywise adjustment (p=0.125); the locked bootstrap favored sparse OWLS there. Neither method is a universal winner.
+On two disjoint 63-batch cohorts, frozen LOCATE 2D achieved **98.16% UMi / 99.57% UMa** conditional joint-drift localization, versus **100% / 100%** for the sparse OWLS adaptation. Median method-only CPU time for all four terminal windows was **8.12× / 8.08× shorter** for LOCATE (12.27/12.30 ms versus 99.60/99.44 ms). The exact paired sign-flip sensitivity test did not establish the UMi accuracy gap after familywise adjustment (p=0.125); the locked bootstrap favored sparse OWLS there. Neither method is a universal winner.
 
 [Reproducible evidence and audit instructions](docs/heldout126/README.md) · [Download compact evidence ZIP](docs/heldout126/SANAD_LOCATE_2D_Heldout126_Evidence.zip) · [Primary comparison](docs/heldout126/primary_comparison.csv) · [Exact batch-level sensitivity](docs/heldout126/batch_sensitivity.csv). The archive includes 72,072 primary trial records, pinned reproducibility code and aggregate metrics. All results are simulated; the estimator is unchanged.
 
