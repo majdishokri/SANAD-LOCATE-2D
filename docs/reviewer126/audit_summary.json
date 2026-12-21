@@ -1,0 +1,25 @@
+{
+  "status": "PASS_RECORD_LEVEL",
+  "evidence_sha256": "716cd7cd82e32fe4a8a9428842ff4a2d8df43f644b9bff9003e942a1e7911205",
+  "source_sha256": "6e6167000e12d23641f264fd1fb70b182d0ee35c820298b0a22bff7d2679c89f",
+  "run_id": "86cdb636ebe84088a07732f39e6ca4aae7e84d7d54fdb3d8cb339fbd2e68bcb8",
+  "batches": 126,
+  "trajectories": 504,
+  "trial_rows": 1153152,
+  "timing_rows": 288288,
+  "fault_cells": 3432,
+  "healthy_diagnostics": 22176,
+  "missingness": {
+    "uma_shift": {
+      "missing": 1191,
+      "total": 24192,
+      "rate": 0.04923115079365079
+    },
+    "umi_fresh": {
+      "missing": 1235,
+      "total": 24192,
+      "rate": 0.05104993386243386
+    }
+  },
+  "scope": "No raw covariance samples or independent channel resimulation"
+}

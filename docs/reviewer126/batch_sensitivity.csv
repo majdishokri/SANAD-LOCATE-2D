@@ -1,0 +1,17 @@
+scenario,method,family,family_size,locate_better,locate_worse,tied,total_correct_difference,difference_pp,exact_two_sided_p,bonferroni_p
+umi_fresh,weiss_yeredor_owls_ura,confirmatory,4,18,5,40,1,0.03607503607503607,1.0,1.0
+umi_fresh,sparse_owls_single_support,confirmatory,4,0,6,57,-51,-1.8398268398268398,0.03125,0.125
+umi_fresh,ablate_coherence_weight,ablation,12,13,2,48,80,2.886002886002886,0.00408935546875,0.049072265625
+umi_fresh,ablate_coherence_gate,ablation,12,0,0,63,0,0.0,1.0,1.0
+umi_fresh,ablate_time_decay,ablation,12,3,5,55,-18,-0.6493506493506493,0.4375,1.0
+umi_fresh,ablate_information_weight,ablation,12,3,3,57,-14,-0.5050505050505051,0.4375,1.0
+umi_fresh,ablate_gain,ablation,12,9,3,51,13,0.468975468975469,0.6474609375,1.0
+umi_fresh,ablate_phase,ablation,12,28,0,35,292,10.533910533910534,7.450580596923828e-09,8.940696716308594e-08
+uma_shift,weiss_yeredor_owls_ura,confirmatory,4,2,2,59,-10,-0.36075036075036077,0.5,1.0
+uma_shift,sparse_owls_single_support,confirmatory,4,0,2,61,-12,-0.4329004329004329,0.5,1.0
+uma_shift,ablate_coherence_weight,ablation,12,1,0,62,5,0.18037518037518038,1.0,1.0
+uma_shift,ablate_coherence_gate,ablation,12,0,1,62,-1,-0.03607503607503607,1.0,1.0
+uma_shift,ablate_time_decay,ablation,12,0,2,61,-12,-0.4329004329004329,0.5,1.0
+uma_shift,ablate_information_weight,ablation,12,0,1,62,-3,-0.10822510822510822,1.0,1.0
+uma_shift,ablate_gain,ablation,12,0,2,61,-12,-0.4329004329004329,0.5,1.0
+uma_shift,ablate_phase,ablation,12,12,0,51,89,3.2106782106782106,0.00048828125,0.005859375
